@@ -1,11 +1,20 @@
 {
-  "version": "1.0.0",
-  "build": 1,
+  "version": "1.0.1",
+  "build": 2,
   "date": "2026-12-13",
   "obligatoire": false,
-  "notes": [],
+  "notes": [
+    "Correction de la page d'accueil",
+    "Réorganisation des modules"
+  ],
   "fichiers": {
-    "V1": { "fichier": "Index_V1.html" },
-    "V2": { "fichier": "Index_V2.html" }
+    "V1": {
+      "fichier": "Index_V1.html",
+      "sha256": "8e02b24cb8afe869d95c046df8e2d0d6e10a819157643fa9a9582c166868b123"
+    },
+    "V2": {
+      "fichier": "Index_V2.html",
+      "sha256": "9c4521b23f483f127cbbcae1d21198685c6bc01597d82a2b79dd02759409ca9c"
+    }
   }
 }

@@ -9,8 +9,8 @@
          publier-maj.js le fait automatiquement). -->
     <script>
       window.APP_META = {
-        version: "1.0.0",
-        build: 1,
+        version: "1.0.1",
+        build: 2,
         variante: "V2",
         urlManifeste: "https://sylor-19.github.io/syst-me-calcule-moyenne-professeur/version.json",
       };
@@ -406,11 +406,11 @@
         background: linear-gradient(135deg, var(--blue) 0%, var(--sky) 100%);
       }
       /* ══ THÈME VERSION PROFESSEUR (Index V2) — page Accueil ══
-         Pour changer la couleur : modifier les 3 valeurs ci-dessous. */
+         Pour changer la couleur : modifier les 3 valeurs ci-dessous pour. */
       html.version-v2 {
         --v2-fonce: #0b3d2e;
-        --v2-moyen: #1b7f5c;
-        --v2-clair: #2fa57a;
+        --v2-moyen: #160987;
+        --v2-clair: #0d6e0a;
       }
       html.version-v2 .info-panel.etab {
         background: linear-gradient(
@@ -1584,7 +1584,7 @@
           </div>
         </div>
         <div class="brand-texts">
-          <div class="brand-title-main">SINSIN-Gestionnaire de Moyennes</div>
+          <div class="brand-title-main">SESSIO_GeMS-Professeur</div>
           <!-- <div class="brand-sub">Emplacement du logo de l'établissement</div> -->
         </div>
       </div>
@@ -1989,6 +1989,20 @@
         <div class="info-panel etab">
           <div class="info-panel-title">🏫 Informations de l'Établissement</div>
           <div class="info-grid">
+
+            <div class="info-item">
+              <label>Nature</label
+              ><select
+                id="etablissementNature"
+                onfocus="this.dataset.prev = this.value"
+                onchange="synchroniserNatureEtablissement(this); _sauvegarderInfosEtablissementPersistant();"
+              >
+                <option>Public</option>
+                <option>Privé</option>
+                <option>Confessionnel</option>
+              </select>
+            </div>
+            
             <div class="info-item">
               <label>Établissement</label
               ><input
@@ -2025,18 +2039,8 @@
                 oninput="_sauvegarderInfosEtablissementPersistant()"
               />
             </div>
-            <div class="info-item">
-              <label>Nature</label
-              ><select
-                id="etablissementNature"
-                onfocus="this.dataset.prev = this.value"
-                onchange="synchroniserNatureEtablissement(this); _sauvegarderInfosEtablissementPersistant();"
-              >
-                <option>Public</option>
-                <option>Privé</option>
-                <option>Confessionnel</option>
-              </select>
-            </div>
+            
+
             <div class="info-item">
               <label>Chef d'Établissement</label
               ><input
@@ -2050,9 +2054,15 @@
         </div>
         <div class="info-panel pp">
           <div class="info-panel-title">
-            👨‍🏫 Informations du Professeur Principal
+            👨‍🏫 Informations de la classe &amp; Professeur Principal
           </div>
           <div class="info-grid">
+
+            <div class="info-item">
+              <label>Classe</label
+              ><input id="ppClasse" placeholder="Tle_C" type="text" />
+            </div>
+            
             <div class="info-item">
               <label>Nom &amp; Prénom du PP</label
               ><input
@@ -2069,10 +2079,7 @@
                 type="text"
               />
             </div>
-            <div class="info-item">
-              <label>Classe</label
-              ><input id="ppClasse" placeholder="Tle_C" type="text" />
-            </div>
+            
           </div>
         </div>
         <!-- ══ CARTE Tableau 1 – Liste des élèves ══ -->
@@ -15031,7 +15038,7 @@
             moyenneAnnuelle = vals.reduce((a, b) => a + b, 0) / vals.length;
         }
         return {
-          application: "Sinsin Gestionnaire de Moyennes",
+          application: "SESSIO_GeMS-Professeur",
           etablissement: _getFieldVal("etablissementNom") || "",
           anneeScolaire: _getFieldVal("anneeScolaire") || "",
           classe: _getFieldVal("ppClasse") || "",
@@ -20180,23 +20187,23 @@ ${htmlFragment}
             <div
               style="
                 font-family: &quot;DM Serif Display&quot;, serif;
-                font-size: 16px;
+                font-size: 14px;
                 margin-bottom: 10px;
                 opacity: 0.95;
               "
             >
-              📚 Gestionnaire de moyenne - Professeur &amp; PP — Bénin
+              📚 Gestionnaire de moyenne - Professeur &amp; PP
             </div>
             <p
               style="
-                font-size: 12px;
+                font-size: 10px;
                 opacity: 0.65;
                 line-height: 1.7;
                 margin-bottom: 10px;
               "
             >
               Outil de gestion des notes et moyennes des établissements publics
-              et privés du Bénin.
+              privés &amp; Confessionnels
             </p>
             <div style="display: flex; gap: 8px; flex-wrap: wrap">
               <span
@@ -20222,6 +20229,19 @@ ${htmlFragment}
                 "
               >
                 🏠 Privé — Trimestres
+              </span>
+
+              <span
+                style="
+                  background: rgba(255, 255, 255, 0.12);
+                  border: 1px solid rgba(255, 255, 255, 0.2);
+                  padding: 3px 10px;
+                  border-radius: 20px;
+                  font-size: 10.5px;
+                  font-weight: 600;
+                "
+              >
+                🏠 Confessionnels — Trimestres
               </span>
             </div>
           </div>
@@ -20472,8 +20492,8 @@ ${htmlFragment}
           "
         >
           <div style="font-size: 11px; opacity: 0.5">
-            © <span id="footerAnnee"></span> Gestionnaire de moyenne
-            établissement &amp; PP Bénin — Tous droits réservés
+            © <span id="footerAnnee"></span> Gestionnaire de notes de moyennes des
+            Enseignants &amp; PP — Tous droits réservés
           </div>
           <div
             style="
@@ -20494,7 +20514,7 @@ ${htmlFragment}
                 color: #7ecfff;
               "
             >
-              v3.1 — IndexedDB, brouillon local, impression
+              v1.0 — IndexedDB, brouillon local, impression
             </span>
             <span style="font-size: 11px; opacity: 0.45">
               IndexedDB + brouillon local automatique

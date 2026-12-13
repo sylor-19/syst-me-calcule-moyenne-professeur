@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "build": 1,
+  "date": "2026-12-13",
+  "obligatoire": false,
+  "notes": [],
+  "fichiers": {
+    "V1": { "fichier": "Index_V1.html" },
+    "V2": { "fichier": "Index_V2.html" }
+  }
+}

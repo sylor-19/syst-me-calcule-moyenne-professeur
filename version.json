@@ -1,11 +1,20 @@
 {
-  "version": "1.0.0",
-  "build": 1,
-  "date": "2026-12-13",
+  "version": "1.0.2",
+  "build": 2,
+  "date": "2026-12-15",
   "obligatoire": false,
-  "notes": [],
+  "notes": [
+    "Calcule des heures de conduite automatique sur le bulletin",
+    "Ajout de la rubrique Plafond et Planche dans la page bulletin"
+  ],
   "fichiers": {
-    "V1": { "fichier": "Index_V1.html" },
-    "V2": { "fichier": "Index_V2.html" }
+    "V1": {
+      "fichier": "Index_V1.html",
+      "sha256": "088bdf5b8af0f632692117be605c388706afd9d6249bf425b27a716d4c49402f"
+    },
+    "V2": {
+      "fichier": "Index_V2.html",
+      "sha256": "96912935f065ca6983f48cad4e06eacd4de786389a8e85b457fe8a265ebe5887"
+    }
   }
 }

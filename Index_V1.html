@@ -9,7 +9,7 @@
          publier-maj.js le fait automatiquement). -->
     <script>
       window.APP_META = {
-        version: "1.0.2",
+        version: "1.0.3",
         build: 2,
         variante: "V1",
         urlManifeste: "https://sylor-19.github.io/syst-me-calcule-moyenne-professeur/version.json",
@@ -1072,7 +1072,7 @@
         background: linear-gradient(135deg, #2e7d32, #43a047);
         padding: 16px 20px;
         display: flex;
-        align-items: center;sdfsd
+        align-items: center;
         gap: 12px;
       }
       .hist-header h2 {
@@ -1584,7 +1584,7 @@
           </div>
         </div>
         <div class="brand-texts">
-          <div class="brand-title-main">SESSIO-GeMS-PriPuConf</div>
+          <div class="brand-title-main">SESSIOS-GeMS-PriPuConf</div>
           <!-- <div class="brand-sub">Emplacement du logo de l'établissement</div> -->
         </div>
       </div>
@@ -3332,6 +3332,7 @@
               >
               <input
                 id="bulletinNbHeures"
+                oninput="_noterManuelBulletin('h', this)"
                 min="0"
                 style="
                   padding: 8px 12px;
@@ -3481,7 +3482,7 @@
                   >
                     <input
                       id="bul_felicitations"
-                      onchange="this.dataset.manuelModifie = '1'"
+                      onchange="_noterManuelBulletin('fel', this)"
                       style="
                         accent-color: var(--sky);
                         width: 14px;
@@ -3501,7 +3502,7 @@
                   >
                     <input
                       id="bul_encouragements"
-                      onchange="this.dataset.manuelModifie = '1'"
+                      onchange="_noterManuelBulletin('enc', this)"
                       style="
                         accent-color: var(--sky);
                         width: 14px;
@@ -3521,7 +3522,7 @@
                   >
                     <input
                       id="bul_tableau_honneur"
-                      onchange="this.dataset.manuelModifie = '1'"
+                      onchange="_noterManuelBulletin('th', this)"
                       style="
                         accent-color: var(--sky);
                         width: 14px;
@@ -3557,7 +3558,7 @@
                   >
                     <input
                       id="bul_avertissement"
-                      onchange="this.dataset.manuelModifie = '1'"
+                      onchange="_noterManuelBulletin('av', this)"
                       style="accent-color: #e53935; width: 14px; height: 14px"
                       type="checkbox"
                     />
@@ -3573,7 +3574,7 @@
                   >
                     <input
                       id="bul_blame"
-                      onchange="this.dataset.manuelModifie = '1'"
+                      onchange="_noterManuelBulletin('bl', this)"
                       style="accent-color: #e53935; width: 14px; height: 14px"
                       type="checkbox"
                     />
@@ -3596,7 +3597,7 @@
                 </div>
                 <input
                   id="bul_appreciation"
-                  oninput="this.dataset.manuelModifie = '1'"
+                  oninput="_noterManuelBulletin('app', this)"
                   placeholder="ex : Travail acceptable"
                   style="
                     width: 100%;
@@ -3624,7 +3625,7 @@
                 </div>
                 <input
                   id="bul_avis_conseil"
-                  oninput="this.dataset.manuelModifie = '1'"
+                  oninput="_noterManuelBulletin('avis', this)"
                   placeholder="ex : A réorienter pour…"
                   style="
                     width: 100%;
@@ -15241,7 +15242,7 @@
             moyenneAnnuelle = vals.reduce((a, b) => a + b, 0) / vals.length;
         }
         return {
-          application: "SESSIO-GeMS-PriPuConf",
+          application: "SESSIOS-GeMS-PriPuConf",
           etablissement: _getFieldVal("etablissementNom") || "",
           anneeScolaire: _getFieldVal("anneeScolaire") || "",
           classe: _getFieldVal("ppClasse") || "",
@@ -15403,40 +15404,33 @@
         let cats = _moyennesCategories(eleveId, getStoreActif());
 
         // Nbh heures
-        let nbHeures = _heuresConduiteAuto(eleveId);
-        if (nbHeures === null)
-          nbHeures = document.getElementById("bulletinNbHeures")?.value || "00";
+        let nbHeures;
+        const _mh = (__bulletinManuel[eleveId] || {}).h;
+        if (_mh !== undefined && _mh !== "") nbHeures = String(_mh).replace(".", ",");
+        else {
+          nbHeures = _heuresConduiteAuto(eleveId);
+          if (nbHeures === null) nbHeures = "00";
+        }
 
         // ── Calcul automatique Sanctions / Récompenses /
         //    Appréciations / Avis du Conseil ──
         let _autos = _calcAutosBulletin(eleveId);
 
-        // Les valeurs automatiques peuvent être surchargées
-        // manuellement si l'utilisateur a coché/écrit quelque chose
-        let _manuelFel = document.getElementById("bul_felicitations")?.checked;
-        let _manuelEnc = document.getElementById("bul_encouragements")?.checked;
-        let _manuelTH = document.getElementById("bul_tableau_honneur")?.checked;
-        let _manuelAv = document.getElementById("bul_avertissement")?.checked;
-        let _manuelBl = document.getElementById("bul_blame")?.checked;
-        let _manuelApp =
-          document.getElementById("bul_appreciation")?.value || "";
-        let _manuelAvis =
-          document.getElementById("bul_avis_conseil")?.value || "";
-
-        // Priorité : automatique sauf si l'utilisateur a
-        // explicitement rempli/coché un champ manuel
+        // Valeurs automatiques propres à cet élève ; une saisie manuelle
+        // n'est prise en compte que si elle a été faite POUR CET ÉLÈVE.
+        const _man = __bulletinManuel[eleveId] || {};
         let felicitations =
-          _manuelFel || (_autos ? _autos.felicitations : false);
+          _man.fel !== undefined ? _man.fel : _autos ? _autos.felicitations : false;
         let encouragements =
-          _manuelEnc || (_autos ? _autos.encouragements : false);
+          _man.enc !== undefined ? _man.enc : _autos ? _autos.encouragements : false;
         let tableauHonneur =
-          _manuelTH || (_autos ? _autos.tableauHonneur : false);
+          _man.th !== undefined ? _man.th : _autos ? _autos.tableauHonneur : false;
         let avertissement =
-          _manuelAv || (_autos ? _autos.avertissement : false);
-        let blame = _manuelBl || (_autos ? _autos.blame : false);
+          _man.av !== undefined ? _man.av : _autos ? _autos.avertissement : false;
+        let blame = _man.bl !== undefined ? _man.bl : _autos ? _autos.blame : false;
         let appreciation =
-          _manuelApp || (_autos ? _autos.appreciation : "Travail acceptable");
-        let avisConseil = _manuelAvis || (_autos ? _autos.avisConseil : "");
+          _man.app || (_autos ? _autos.appreciation : "Travail acceptable");
+        let avisConseil = _man.avis || (_autos ? _autos.avisConseil : "");
 
         // Date et ville
         let dateConseil =
@@ -16133,6 +16127,19 @@
         );
       }
 
+      // Saisies manuelles du bulletin : mémorisées PAR ÉLÈVE (clé = id de
+      // l'élève) pour qu'elles ne se propagent jamais aux autres bulletins
+      // (impression / PDF / Word en bloc, changement d'élève…).
+      var __bulletinManuel = {};
+      window._noterManuelBulletin = function (champ, el) {
+        const sel = document.getElementById("selectEleveBulletin");
+        const id = sel ? sel.value : "";
+        if (!id) return;
+        if (!__bulletinManuel[id]) __bulletinManuel[id] = {};
+        __bulletinManuel[id][champ] =
+          el.type === "checkbox" ? el.checked : el.value;
+      };
+
       // ── Aperçu ──
       async function _genererApercuBulletin(eleveId) {
         let div = document.getElementById("aperçuBulletin");
@@ -16144,34 +16151,31 @@
           return;
         }
 
-        // ── Pré-remplir les champs manuels avec les valeurs auto ──
-        // (uniquement si les champs sont vides / non cochés,
-        //  pour ne pas écraser une saisie manuelle intentionnelle)
-        let autos = _calcAutosBulletin(eleveId);
-        if (autos) {
-          let fEl = document.getElementById("bul_felicitations");
-          let eEl = document.getElementById("bul_encouragements");
-          let thEl = document.getElementById("bul_tableau_honneur");
-          let avEl = document.getElementById("bul_avertissement");
-          let blEl = document.getElementById("bul_blame");
-          let apEl = document.getElementById("bul_appreciation");
-          let acEl = document.getElementById("bul_avis_conseil");
-
-          // Cocher automatiquement seulement si pas déjà coché manuellement
-          if (fEl && !fEl.dataset.manuelModifie)
-            fEl.checked = autos.felicitations;
-          if (eEl && !eEl.dataset.manuelModifie)
-            eEl.checked = autos.encouragements;
-          if (thEl && !thEl.dataset.manuelModifie)
-            thEl.checked = autos.tableauHonneur;
-          if (avEl && !avEl.dataset.manuelModifie)
-            avEl.checked = autos.avertissement;
-          if (blEl && !blEl.dataset.manuelModifie) blEl.checked = autos.blame;
-          if (apEl && !apEl.dataset.manuelModifie)
-            apEl.value = autos.appreciation;
-          if (acEl && !acEl.dataset.manuelModifie)
-            acEl.value = autos.avisConseil;
-        }
+        // ── Champs du formulaire = valeurs de l'élève sélectionné ──
+        // (saisie manuelle de cet élève si elle existe, sinon automatique)
+        const autos = _calcAutosBulletin(eleveId);
+        const man = __bulletinManuel[eleveId] || {};
+        const poser = (id, cle, valAuto, estCase) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const v = man[cle] !== undefined ? man[cle] : valAuto;
+          if (estCase) el.checked = !!v;
+          else el.value = v;
+        };
+        poser("bul_felicitations", "fel", autos ? autos.felicitations : false, true);
+        poser("bul_encouragements", "enc", autos ? autos.encouragements : false, true);
+        poser("bul_tableau_honneur", "th", autos ? autos.tableauHonneur : false, true);
+        poser("bul_avertissement", "av", autos ? autos.avertissement : false, true);
+        poser("bul_blame", "bl", autos ? autos.blame : false, true);
+        poser("bul_appreciation", "app", autos ? autos.appreciation : "", false);
+        poser("bul_avis_conseil", "avis", autos ? autos.avisConseil : "", false);
+        const hAuto = _heuresConduiteAuto(eleveId);
+        poser(
+          "bulletinNbHeures",
+          "h",
+          hAuto !== null ? String(parseFloat(String(hAuto).replace(",", "."))) : "0",
+          false,
+        );
 
         div.innerHTML = await _buildBulletinHTML(eleveId, false);
       }
@@ -20398,7 +20402,7 @@ ${htmlFragment}
                 opacity: 0.95;
               "
             >
-              📚 Gestionnaire de moyenne -Etablissement - Enseignant &amp; PP
+              📚 Gestionnaire de moyenne - Etablissement - Enseignant &amp; PP
             </div>
             <p
               style="
@@ -20408,8 +20412,8 @@ ${htmlFragment}
                 margin-bottom: 10px;
               "
             >
-              Outil de gestion des notes et moyennes des établissements publics - 
-              privés &amp; Confessionnels
+              Outil de gestion des notes et moyennes des établissements publics
+              - privés &amp; Confessionnels.
             </p>
             <div style="display: flex; gap: 8px; flex-wrap: wrap">
               <span
@@ -20721,7 +20725,7 @@ ${htmlFragment}
                 color: #7ecfff;
               "
             >
-              v1.0.1 — IndexedDB, brouillon local, impression
+              v1.0.3 — IndexedDB, brouillon local, impression
             </span>
             <span style="font-size: 11px; opacity: 0.45">
               IndexedDB + brouillon local automatique

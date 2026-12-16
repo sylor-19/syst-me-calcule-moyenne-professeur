@@ -1,19 +1,20 @@
 {
-  "version": "1.0.3",
-  "build": 3,
+  "version": "1.0.4",
+  "build": 4,
   "date": "2026-12-16",
   "obligatoire": false,
   "notes": [
-    "Correction des mention et récompenses"
+    "Correction des mention et récompenses sur le bulletin",
+    "Ajout du bouton de mise à jour"
   ],
   "fichiers": {
     "V1": {
       "fichier": "Index_V1.html",
-      "sha256": "3435268017751fa2ca51a14301f90308086ab4c6190259b813dee44993c9f2fd"
+      "sha256": "1a9f98b8f3ddad52577cfe992326c4102796db6ec7203ddd967de472142fda9c"
     },
     "V2": {
       "fichier": "Index_V2.html",
-      "sha256": "93d7c5a96f2a667bbd52144779e776589bdcc24fe0aeb2e5679587250d8aebb2"
+      "sha256": "81f5f6697637f6eddd75e3b0d51e91442e4ac324871fdf8d5353880996daa08a"
     }
   }
 }

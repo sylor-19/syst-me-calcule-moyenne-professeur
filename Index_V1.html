@@ -9,8 +9,8 @@
          publier-maj.js le fait automatiquement). -->
     <script>
       window.APP_META = {
-        version: "1.0.3",
-        build: 3,
+        version: "1.0.4",
+        build: 4,
         variante: "V1",
         urlManifeste: "https://sylor-19.github.io/syst-me-calcule-moyenne-professeur/version.json",
       };
@@ -1069,7 +1069,7 @@
         margin: auto;
       }
       .hist-header {
-        background: linear-gradient(135deg, #2e7d32, #43a047);
+        background: linear-gradient(135deg, #2e7d32, #a04359);
         padding: 16px 20px;
         display: flex;
         align-items: center;
@@ -1584,7 +1584,7 @@
           </div>
         </div>
         <div class="brand-texts">
-          <div class="brand-title-main">SESSIOS-GeMS-PriPuConf</div>
+          <div class="brand-title-main">SESSIOs-GeMS-PriPuConf</div>
           <!-- <div class="brand-sub">Emplacement du logo de l'établissement</div> -->
         </div>
       </div>
@@ -1700,7 +1700,7 @@
         <button
           class="toolbar-btn"
           onclick="ouvrirMisesAJour()"
-          style="background: #0f766e"
+          style="background: #ea8807"
         >
           🔄 Mises à jour
         </button>
@@ -15242,7 +15242,7 @@
             moyenneAnnuelle = vals.reduce((a, b) => a + b, 0) / vals.length;
         }
         return {
-          application: "SESSIOS-GeMS-PriPuConf",
+          application: "SESSIOs-GeMS-PriPuConf",
           etablissement: _getFieldVal("etablissementNom") || "",
           anneeScolaire: _getFieldVal("anneeScolaire") || "",
           classe: _getFieldVal("ppClasse") || "",
